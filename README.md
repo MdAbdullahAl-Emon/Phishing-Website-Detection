@@ -290,8 +290,5 @@ Place the dataset file (`Training Dataset.arff` or `phishing.csv`) next to the s
 
 <br/>
 
-<p align="center">
-  <i>If you find this project useful, consider giving it a ⭐</i>
-</p>
 
 
