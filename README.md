@@ -31,6 +31,7 @@ Phishing attacks rely on deceptive URL patterns, domain attributes, SSL/TLS cert
 
 
 ## Key Visuals
+### Model Comparison (ROC Curves)
 
 <img width="960" height="720" alt="roc_curves" src="https://github.com/user-attachments/assets/26dea033-8622-41a9-a71d-23db40e64b9f" />
 
