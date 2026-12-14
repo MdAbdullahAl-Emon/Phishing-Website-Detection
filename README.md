@@ -1,24 +1,33 @@
 # Phishing Website Detection Using Interpretable Logistic Regression
 
-A group cybersecurity project investigating URL-based and webpage-related indicators to classify phishing and legitimate websites using **Binary Logistic Regression**, benchmarked against standard baseline models with statistical significance testing, feature analysis, and probability calibration.
+A group cybersecurity research and implementation project investigating URL-based and webpage-related indicators to classify phishing and legitimate websites using **Binary Logistic Regression**, benchmarked against baseline classifiers with statistical significance testing, feature analysis, and probability calibration.
 
 ## Overview
-Phishing attacks rely on deceptive URLs, domain traits, certificate behavior, and webpage signals to impersonate legitimate services. This project models phishing website detection as a **binary classification** problem using **Logistic Regression** to estimate phishing probabilities while preserving model interpretability through feature coefficients and odds ratios.
+Phishing attacks rely on deceptive URL patterns, domain attributes, SSL/TLS certificate indicators, and webpage behavior to impersonate legitimate services. While ensemble and kernel methods often achieve high accuracy, **Logistic Regression** provides transparent coefficients and odds ratios that help explain *why* a website is flagged as phishing—making it valuable for interpretable cybersecurity analysis.
 
 ## Dataset
-- **Dataset:** UCI Machine Learning Repository — *Phishing Websites Dataset* (`https://archive.ics.uci.edu/dataset/327/phishing+websites`)
-- **Scale & Structure:** 11,055 website instances with 30 features representing URL structure, domain attributes, HTTPS usage, and webpage characteristics (typically encoded as `-1`, `0`, and `1`, mapped to binary targets for modeling).
-- **Duplicate Handling:** The dataset contains duplicate records (e.g., 5,206 duplicates out of 11,055 records). Removing duplicates before splitting helps prevent data leakage between training and test sets (`DROP_DUPLICATES` in `phishing_detection.py` controls this behavior).
-- **Citation:** Please cite the original UCI *Phishing Websites Dataset* (UCI ID: `327`) when referencing this dataset in academic reports or papers.
+- **Source:** UCI Machine Learning Repository — *Phishing Websites Dataset* (`https://archive.ics.uci.edu/dataset/327/phishing+websites`)
+- **Structure & Scale:** 11,055 website records with 30 indicators spanning URL structure, domain properties, HTTPS usage, and webpage characteristics (typically encoded as `-1`, `0`, and `1`, mapped to binary labels for modeling).
+- **Duplicate Records & Data Leakage Prevention:** The raw dataset contains 5,206 duplicate rows out of 11,055 records. Removing duplicates prior to train-test splitting prevents duplicate samples from appearing in both training and testing sets (`DROP_DUPLICATES` in `Phishing_Project/phishing_detection.py` controls whether duplicates are dropped or retained).
+- **Citation:** Please cite the original UCI *Phishing Websites Dataset* (UCI ID: `327`) when using this dataset in academic reports or papers.
 
 ## Methodology & Evaluation Pipeline
-- **Exploratory Data Analysis & Preprocessing:** Class distribution check, missing-value and duplicate inspection, stratified `80:20` train-test split, and feature standardization (`StandardScaler`).
-- **Feature Selection:** Evaluated using correlation analysis (including pairs above `0.8`), mutual information ranking, and L1-regularized logistic regression.
+- **Exploratory Data Analysis & Preprocessing:** Class balance inspection, missing-value and duplicate checks, stratified `80:20` train-test split, and feature standardization (`StandardScaler`).
+- **Feature Selection:** Evaluated across three complementary approaches:
+  - Correlation analysis (identifying highly correlated pairs above `0.8`)
+  - Mutual Information scoring (`mutual_info_classif`)
+  - L1-regularized Logistic Regression sparsity check
 - **Models & Extensions:**
-  - **Main Model:** L2-regularized Logistic Regression
-  - **Extensions:** L1 regularization, class-weighted Logistic Regression (`class_weight="balanced"`), URL × HTTPS interaction terms, and probability calibration (`CalibratedClassifierCV` with Brier score and calibration curve)
-  - **Baselines:** Majority-class classifier, Decision Tree, Random Forest, and RBF Support Vector Machine (SVM)
-- **Validation & Statistical Testing:** 5-fold stratified cross-validation and held-out test set evaluation using Accuracy, Precision, Recall, F1-score, ROC-AUC, confusion matrix, False Positive Rate (FPR), and False Negative Rate (FNR), along with **McNemar's test** comparing Logistic Regression and Decision Tree.
+  - **Primary Interpretable Model:** L2-regularized Logistic Regression
+  - **Extensions:** L1 regularization, class-weighted Logistic Regression (`class_weight="balanced"`), URL × HTTPS interaction terms, and probability calibration (`CalibratedClassifierCV` with Brier score and reliability/calibration curve)
+  - **Baselines:** Majority-class classifier (`DummyClassifier`), Decision Tree, Random Forest, and RBF Support Vector Machine (SVM)
+- **Validation & Statistical Testing:** Evaluated via `5-fold` stratified cross-validation and held-out test set performance using Accuracy, Precision, Recall, F1-score, ROC-AUC, confusion matrix, False Positive Rate (FPR), and False Negative Rate (FNR), alongside **McNemar's test** comparing Logistic Regression and Decision Tree.
+
+## Key Takeaways from Experiments
+- **Model Trade-off:** Logistic Regression achieves roughly **92%** cross-validation accuracy with clear feature interpretability, whereas Random Forest (~**94.7%**) and RBF SVM (~**93.9%**) attain higher accuracy at the cost of lower interpretability.
+- **Statistical Comparison:** McNemar's test comparing Logistic Regression and Decision Tree shows no statistically significant difference at the `0.05` significance level (`p ≈ 0.41`).
+- **Probability Calibration:** Brier scores remain nearly unchanged between uncalibrated and calibrated predictions (around `0.0590` vs. `0.0589`).
+- **Prominent Indicators:** Features such as `Prefix_Suffix`, `URL_of_Anchor`, and `SSLfinal_State` stand out among the key indicators separating phishing and legitimate sites.
 
 ## Repository Structure
 ```text
@@ -37,5 +46,6 @@ Phishing attacks rely on deceptive URLs, domain traits, certificate behavior, an
 │       ├── roc_curves.png
 │       ├── test_results.csv
 │       └── top_coefficients.png
+├── .gitignore
 ├── LICENSE
 └── README.md
