@@ -25,6 +25,7 @@
   <a href="#-dataset"><b>Dataset</b></a> &nbsp;•&nbsp;
   <a href="#%EF%B8%8F-methodology"><b>Methodology</b></a> &nbsp;•&nbsp;
   <a href="#-results"><b>Results</b></a> &nbsp;•&nbsp;
+  <a href="#-visual-gallery"><b>Gallery</b></a> &nbsp;•&nbsp;
   <a href="#%EF%B8%8F-limitations--ethics"><b>Ethics</b></a> &nbsp;•&nbsp;
   <a href="#-how-to-run"><b>Run</b></a> &nbsp;•&nbsp;
   <a href="#-project-contributors"><b>Team</b></a>
@@ -138,40 +139,65 @@ flowchart LR
 
 ## 📊 Results
 
-### 5-Fold Cross-Validation (mean over training folds)
-| Model | Accuracy | F1-score | ROC-AUC |
-|:---|:---:|:---:|:---:|
-| Logistic Regression (L2) | 0.9199 | 0.9218 | 0.9753 |
-| Logistic Regression (L1) | 0.9201 | 0.9220 | 0.9753 |
-| Logistic Regression (balanced) | 0.9192 | 0.9209 | 0.9753 |
-| Logistic Regression (L2 + interactions) | 0.9192 | 0.9209 | 0.9752 |
-| Decision Tree | 0.9205 | 0.9225 | 0.9263 |
-| SVM (RBF) 🥈 | 0.9387 | 0.9398 | 0.9824 |
-| **Random Forest** 🥇 | **0.9468** | **0.9482** | **0.9884** |
+### 🧪 Held-out Test Set (stratified 80:20, n = 1,170)
+| Model | Accuracy | Precision | Recall | F1 | ROC-AUC | FPR | FNR |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Majority-class | 0.5162 | 0.5162 | 1.0000 | 0.6809 | 0.5000 | 1.0000 | 0.0000 |
+| **Logistic Regression (L2)** | **0.9197** | 0.9264 | 0.9172 | 0.9218 | 0.9773 | 0.0777 | 0.0828 |
+| Logistic Regression (L1) | 0.9197 | 0.9279 | 0.9156 | 0.9217 | 0.9773 | 0.0760 | 0.0844 |
+| Logistic Regression (balanced) | 0.9197 | 0.9279 | 0.9156 | 0.9217 | 0.9774 | 0.0760 | 0.0844 |
+| Logistic Regression (L2 + interactions) | 0.9205 | 0.9309 | 0.9139 | 0.9223 | 0.9781 | 0.0724 | 0.0861 |
+| Decision Tree | 0.9111 | 0.9325 | 0.8924 | 0.9120 | 0.9176 | 0.0689 | 0.1076 |
+| SVM (RBF) 🥈 | 0.9342 | 0.9474 | 0.9238 | 0.9355 | 0.9841 | 0.0548 | 0.0762 |
+| Random Forest 🥇 | 0.9402 | 0.9588 | 0.9238 | 0.9410 | 0.9855 | 0.0424 | 0.0762 |
+
+### 🔁 5-Fold Cross-Validation (mean ± std, training set)
+| Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| Majority-class | 0.5161 ± 0.0002 | 0.5161 ± 0.0002 | 1.0000 ± 0.0000 | 0.6809 ± 0.0002 | 0.5000 ± 0.0000 |
+| Logistic Regression (L2) | 0.9199 ± 0.0047 | 0.9287 ± 0.0078 | 0.9151 ± 0.0113 | 0.9218 ± 0.0048 | 0.9753 ± 0.0032 |
+| Logistic Regression (L1) | 0.9201 ± 0.0039 | 0.9291 ± 0.0084 | 0.9151 ± 0.0107 | 0.9220 ± 0.0040 | 0.9753 ± 0.0032 |
+| Logistic Regression (balanced) | 0.9192 ± 0.0039 | 0.9308 ± 0.0085 | 0.9114 ± 0.0095 | 0.9209 ± 0.0038 | 0.9753 ± 0.0032 |
+| Logistic Regression (L2 + interactions) | 0.9192 ± 0.0051 | 0.9307 ± 0.0068 | 0.9114 ± 0.0100 | 0.9209 ± 0.0052 | 0.9752 ± 0.0036 |
+| Decision Tree | 0.9205 ± 0.0056 | 0.9277 ± 0.0085 | 0.9176 ± 0.0124 | 0.9225 ± 0.0057 | 0.9263 ± 0.0064 |
+| SVM (RBF) | 0.9387 ± 0.0054 | 0.9535 ± 0.0136 | 0.9267 ± 0.0112 | 0.9398 ± 0.0050 | 0.9824 ± 0.0028 |
+| **Random Forest** | **0.9468 ± 0.0046** | **0.9533 ± 0.0090** | **0.9433 ± 0.0099** | **0.9482 ± 0.0045** | **0.9884 ± 0.0029** |
 
 ### 🔑 Key Takeaways
 <table>
   <tr>
-    <td width="25%" valign="top"><b>⚖️ Model trade-off</b><br/><sub>Logistic Regression reaches roughly <b>92%</b> CV accuracy with clear interpretability; Random Forest (~<b>94.7%</b>) and RBF SVM (~<b>93.9%</b>) are more accurate but less interpretable.</sub></td>
+    <td width="25%" valign="top"><b>⚖️ Model trade-off</b><br/><sub>Logistic Regression reaches about <b>92%</b> test accuracy with clear interpretability; Random Forest (<b>94.0%</b>) and RBF SVM (<b>93.4%</b>) are more accurate but less interpretable.</sub></td>
     <td width="25%" valign="top"><b>🧮 Statistical test</b><br/><sub>McNemar's test (LR vs. Decision Tree) shows no significant difference at <code>0.05</code> (<code>p ≈ 0.41</code>).</sub></td>
-    <td width="25%" valign="top"><b>🎚 Calibration</b><br/><sub>Brier score is nearly unchanged: <code>0.0590</code> (uncalibrated) vs. <code>0.0589</code> (calibrated).</sub></td>
-    <td width="25%" valign="top"><b>🚩 Top indicators</b><br/><sub><code>Prefix_Suffix</code>, <code>URL_of_Anchor</code>, and <code>SSLfinal_State</code> are the strongest phishing indicators.</sub></td>
+    <td width="25%" valign="top"><b>🚨 Error analysis</b><br/><sub>LogReg (L2): FPR <b>7.77%</b>, FNR <b>8.28%</b>. The FNR (phishing sites missed) is the riskier error in practice.</sub></td>
+    <td width="25%" valign="top"><b>🚩 Top indicators</b><br/><sub><code>Prefix_Suffix</code> (OR 0.132), <code>URL_of_Anchor</code> (OR 0.138), and <code>SSLfinal_State</code> (OR 0.238) are the strongest legitimacy signals.</sub></td>
+  </tr>
+  <tr>
+    <td valign="top"><b>🎚 Calibration</b><br/><sub>Brier score nearly unchanged: <code>0.0590</code> vs. <code>0.0589</code>.</sub></td>
+    <td valign="top"><b>🧪 Extensions</b><br/><sub>L1, class weighting, and URL × HTTPS interactions changed accuracy by less than 0.1 percentage points.</sub></td>
+    <td valign="top"><b>🔗 Redundancy</b><br/><sub>3 features dropped by correlation: <code>double_slash_redirecting</code>, <code>port</code>, <code>popUpWidnow</code>.</sub></td>
+    <td valign="top"><b>📐 Odds ratio</b><br/><sub>OR &lt; 1 means a higher feature value lowers the odds of phishing (value <code>-1</code> = phishing, <code>1</code> = legitimate).</sub></td>
   </tr>
 </table>
 
-### 🖼 Key Visuals
+---
+
+## 🖼 Visual Gallery
 <table>
   <tr>
-    <td align="center"><b>Model Comparison (ROC Curves)</b></td>
-    <td align="center"><b>Top Feature Coefficients</b></td>
+    <td width="50%" valign="top" align="center"><b>Class Distribution</b><br/><br/><img src="Phishing_Project/results/class_distribution.png" alt="Class Distribution" /><br/><sub>Raw dataset: 6,157 legitimate vs. 4,898 phishing records (before duplicate removal).</sub></td>
+    <td width="50%" valign="top" align="center"><b>Feature Correlation Heatmap</b><br/><br/><img src="Phishing_Project/results/correlation_heatmap.png" alt="Feature Correlation Heatmap" /><br/><sub>Pairs above 0.8 flagged; <code>double_slash_redirecting</code>, <code>port</code>, and <code>popUpWidnow</code> removed as redundant.</sub></td>
   </tr>
   <tr>
-    <td><img alt="roc_curves" src="https://github.com/user-attachments/assets/26dea033-8622-41a9-a71d-23db40e64b9f" /></td>
-    <td><img alt="top_coefficients" src="https://github.com/user-attachments/assets/e0dec23d-627d-4716-9b80-8a3d299317a4" /></td>
+    <td width="50%" valign="top" align="center"><b>Mutual Information Ranking</b><br/><br/><img src="Phishing_Project/results/mutual_information.png" alt="Mutual Information Ranking" /><br/><sub><code>SSLfinal_State</code> and <code>URL_of_Anchor</code> carry by far the most information about the target.</sub></td>
+    <td width="50%" valign="top" align="center"><b>Top Feature Coefficients</b><br/><br/><img src="Phishing_Project/results/top_coefficients.png" alt="Top Feature Coefficients" /><br/><sub>Red pushes toward <b>Phishing</b>, green toward <b>Legitimate</b>. <code>Prefix_Suffix</code>, <code>URL_of_Anchor</code>, <code>SSLfinal_State</code> dominate.</sub></td>
   </tr>
   <tr>
-    <td><sub>AUC: Random Forest ~ <code>0.99</code>, LogReg L2 ~ <code>0.98</code>, SVM RBF ~ <code>0.98</code>, Decision Tree ~ <code>0.92</code>. Logistic Regression keeps strong discrimination while staying transparent.</sub></td>
-    <td><sub>Red bars push predictions toward <b>Phishing</b>, green bars toward <b>Legitimate</b>. <code>Prefix_Suffix</code>, <code>URL_of_Anchor</code>, and <code>SSLfinal_State</code> stand out.</sub></td>
+    <td width="50%" valign="top" align="center"><b>Model Comparison (ROC Curves)</b><br/><br/><img src="Phishing_Project/results/roc_curves.png" alt="Model Comparison (ROC Curves)" /><br/><sub>AUC: Random Forest 0.99, LogReg L2 0.98, SVM RBF 0.98, Decision Tree 0.92.</sub></td>
+    <td width="50%" valign="top" align="center"><b>Confusion Matrix (LogReg L2)</b><br/><br/><img src="Phishing_Project/results/confusion_matrix.png" alt="Confusion Matrix (LogReg L2)" /><br/><sub>522 TN, 44 FP, 50 FN, 554 TP on the held-out test set (1,170 websites).</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top" align="center"><b>Calibration Curve</b><br/><br/><img src="Phishing_Project/results/calibration_curve.png" alt="Calibration Curve" /><br/><sub>Brier score 0.0590 (uncalibrated) vs. 0.0589 (calibrated): probabilities were already well calibrated.</sub></td>
+    <td width="50%"></td>
   </tr>
 </table>
 
