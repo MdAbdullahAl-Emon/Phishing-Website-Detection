@@ -37,10 +37,11 @@ Phishing attacks rely on deceptive URL patterns, domain attributes, SSL/TLS cert
 
 Shows ROC curves and AUC scores across evaluated classifiers (`Random Forest` ~ `0.99`, `LogReg L2` ~ `0.98`, `SVM RBF` ~ `0.98`, and `Decision Tree` ~ `0.92`). It illustrates how **Logistic Regression (L2)** maintains strong discrimination while remaining transparent and interpretable compared to ensemble and kernel models.
 
+### Top Feature Coefficients (Logistic Regression)
 
 <img width="1200" height="900" alt="top_coefficients" src="https://github.com/user-attachments/assets/e0dec23d-627d-4716-9b80-8a3d299317a4" />
 
-
+Displays the most influential positive and negative coefficients from the L2-regularized Logistic Regression model. Red bars indicate indicators pushing predictions toward **Phishing**, while green bars indicate indicators associated with **Legitimate** websites (with indicators such as `Prefix_Suffix`, `URL_of_Anchor`, and `SSLfinal_State` standing out prominently).
 
 
 ## Repository Structure
