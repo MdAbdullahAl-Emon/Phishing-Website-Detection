@@ -257,23 +257,31 @@ Place the dataset file (`Training Dataset.arff` or `phishing.csv`) next to the s
 
 ---
 
-## Project Contributors
+## 👥 Project Contributors
 
 <table align="center">
   <tr>
-    <td align="center" width="250"><b>Md. Abdullah Al Emon</b><br/>
+    <td align="center" width="250">
+      <h1>🎓</h1>
+      <b>Md. Abdullah Al Emon</b><br/>
       <img src="https://img.shields.io/badge/ID-2024--3--60--324-FF1E27?style=flat-square" alt="ID" /><br/>
       <sub>Team Member</sub>
     </td>
-    <td align="center" width="250"><b>Md. Shakib Hossan</b><br/>
+    <td align="center" width="250">
+      <h1>🎓</h1>
+      <b>Md. Shakib Hossan</b><br/>
       <img src="https://img.shields.io/badge/ID-2024--3--60--676-FF1E27?style=flat-square" alt="ID" /><br/>
       <sub>Team Member</sub>
     </td>
-    <td align="center" width="250"><b>Meheno Hossain Adif</b><br/>
+    <td align="center" width="250">
+      <h1>🎓</h1>
+      <b>Meheno Hossain Adif</b><br/>
       <img src="https://img.shields.io/badge/ID-2024--3--60--731-FF1E27?style=flat-square" alt="ID" /><br/>
       <sub>Team Member</sub>
     </td>
-    <td align="center" width="250"><b>Subaita Reza</b><br/>
+    <td align="center" width="250">
+      <h1>🎓</h1>
+      <b>Subaita Reza</b><br/>
       <img src="https://img.shields.io/badge/ID-2024--1--60--142-FF1E27?style=flat-square" alt="ID" /><br/>
       <sub>Team Member</sub>
     </td>
@@ -283,7 +291,7 @@ Place the dataset file (`Training Dataset.arff` or `phishing.csv`) next to the s
 <br/>
 
 <p align="center">
-  <i>If you find this project useful, consider giving it a </i>
+  <i>If you find this project useful, consider giving it a ⭐</i>
 </p>
 
 <p align="center">
