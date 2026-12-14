@@ -294,6 +294,4 @@ Place the dataset file (`Training Dataset.arff` or `phishing.csv`) next to the s
   <i>If you find this project useful, consider giving it a ⭐</i>
 </p>
 
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24&height=120&section=footer" alt="footer" />
-</p>
+
