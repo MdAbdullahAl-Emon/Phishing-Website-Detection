@@ -1,4 +1,6 @@
-# Phishing Website Detection Using Interpretable Logistic Regression
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Cascadia+Code&weight=800&size=38&duration=1800&pause=600&color=FF1E27&center=true&vCenter=true&repeat=true&width=950&height=105&lines=Phishing+Website+Detection;Using+Interpretable+Logistic+Regression;" alt="Phishing Website Detection Using Interpretable Logistic Regression" />
+</p>
 
 A group cybersecurity research and implementation project investigating URL-based and webpage-related indicators to classify phishing and legitimate websites using **Binary Logistic Regression**, benchmarked against baseline classifiers with statistical significance testing, feature analysis, and probability calibration.
 
