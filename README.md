@@ -66,3 +66,7 @@ Displays the most influential positive and negative coefficients from the L2-reg
 ├── .gitignore
 ├── LICENSE
 └── README.md
+Contribution :- Md. Abdullah AL Emon (2024-3-60-324)
+                Md.Shakib Hossan     (2024-3-60-676)
+                Meheno Hossain Adif (2024-3-60-731)
+                 Subaita Reza (2024-1-60-142)
