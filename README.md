@@ -20,15 +20,15 @@
 </p>
 
 <p align="center">
-  <a href="#-overview"><b>Overview</b></a> &nbsp;•&nbsp;
-  <a href="#-problem--novelty"><b>Novelty</b></a> &nbsp;•&nbsp;
-  <a href="#-dataset"><b>Dataset</b></a> &nbsp;•&nbsp;
-  <a href="#%EF%B8%8F-methodology"><b>Methodology</b></a> &nbsp;•&nbsp;
-  <a href="#-results"><b>Results</b></a> &nbsp;•&nbsp;
-  <a href="#-visual-gallery"><b>Gallery</b></a> &nbsp;•&nbsp;
-  <a href="#%EF%B8%8F-limitations--ethics"><b>Ethics</b></a> &nbsp;•&nbsp;
-  <a href="#-how-to-run"><b>Run</b></a> &nbsp;•&nbsp;
-  <a href="#-project-contributors"><b>Team</b></a>
+  <a href="#overview"><b>Overview</b></a> &nbsp;•&nbsp;
+  <a href="#problem--novelty"><b>Novelty</b></a> &nbsp;•&nbsp;
+  <a href="#dataset"><b>Dataset</b></a> &nbsp;•&nbsp;
+  <a href="#methodology"><b>Methodology</b></a> &nbsp;•&nbsp;
+  <a href="#results"><b>Results</b></a> &nbsp;•&nbsp;
+  <a href="#visual-gallery"><b>Gallery</b></a> &nbsp;•&nbsp;
+  <a href="#limitations--ethics"><b>Ethics</b></a> &nbsp;•&nbsp;
+  <a href="#how-to-run"><b>Run</b></a> &nbsp;•&nbsp;
+  <a href="#project-contributors"><b>Team</b></a>
 </p>
 
 <br/>
@@ -44,35 +44,35 @@
 
 <br/>
 
-## 🔎 Overview
+## Overview
 Phishing attacks rely on deceptive URL patterns, domain attributes, SSL/TLS certificate indicators, and webpage behavior to impersonate legitimate services. Ensemble and kernel methods often achieve high accuracy, but **Logistic Regression** offers transparent coefficients and odds ratios that explain *why* a website is flagged as phishing, which makes it valuable for interpretable cybersecurity analysis.
 
 <table>
   <tr>
-    <td align="center">🎯<br/><b>Goal</b><br/><sub>Detect phishing websites from URL and webpage indicators</sub></td>
-    <td align="center">🧠<br/><b>Model</b><br/><sub>Binary Logistic Regression (L2) with extensions</sub></td>
-    <td align="center">📊<br/><b>Benchmark</b><br/><sub>Decision Tree, Random Forest, SVM, Majority-class</sub></td>
-    <td align="center">🔬<br/><b>Analysis</b><br/><sub>McNemar test, calibration, odds-ratio interpretation</sub></td>
+    <td align="center"><b>Goal</b><br/><sub>Detect phishing websites from URL and webpage indicators</sub></td>
+    <td align="center"><b>Model</b><br/><sub>Binary Logistic Regression (L2) with extensions</sub></td>
+    <td align="center"><b>Benchmark</b><br/><sub>Decision Tree, Random Forest, SVM, Majority-class</sub></td>
+    <td align="center"><b>Analysis</b><br/><sub>McNemar test, calibration, odds-ratio interpretation</sub></td>
   </tr>
 </table>
 
 ---
 
-## 💡 Problem & Novelty
+## Problem & Novelty
 The task is to identify whether a website is legitimate or phishing from its URL and webpage-related characteristics. The novelty lies in investigating the **importance of URL-based and webpage-related features** and evaluating the effectiveness of an **interpretable classification model** for cybersecurity applications. The model estimates the probability that a website belongs to the phishing category.
 
 > **Regression type:** Binary Logistic Regression (target: phishing vs. legitimate)
 
 ---
 
-## 🗂 Dataset
+## Dataset
 | Item | Details |
 |:---|:---|
-| 🏛 **Source** | UCI Machine Learning Repository, [*Phishing Websites Dataset*](https://archive.ics.uci.edu/dataset/327/phishing+websites) (ID `327`) |
-| 🌐 **Records** | 11,055 websites |
-| 🧩 **Features** | 30 indicators: URL length, IP address usage, URL shortening, redirection, domain registration information, HTTPS usage, and other webpage-related indicators (encoded as `-1`, `0`, `1`) |
-| 🎯 **Target** | Phishing vs. Legitimate, mapped to binary labels |
-| ♻️ **Duplicates** | 5,206 duplicate rows detected |
+| **Source** | UCI Machine Learning Repository, [*Phishing Websites Dataset*](https://archive.ics.uci.edu/dataset/327/phishing+websites) (ID `327`) |
+| **Records** | 11,055 websites |
+| **Features** | 30 indicators: URL length, IP address usage, URL shortening, redirection, domain registration information, HTTPS usage, and other webpage-related indicators (encoded as `-1`, `0`, `1`) |
+| **Target** | Phishing vs. Legitimate, mapped to binary labels |
+| **Duplicates** | 5,206 duplicate rows detected |
 
 > [!IMPORTANT]
 > **Data leakage prevention:** Duplicate rows are removed before the train-test split so identical samples never appear in both sets. The `DROP_DUPLICATES` flag in `Phishing_Project/phishing_detection.py` controls whether duplicates are dropped or retained.
@@ -82,7 +82,7 @@ The task is to identify whether a website is legitimate or phishing from its URL
 
 ---
 
-## ⚙️ Methodology
+## Methodology
 
 ```mermaid
 flowchart LR
@@ -100,7 +100,7 @@ flowchart LR
 ```
 
 <details open>
-<summary><b>🧹 Preprocessing & Feature Selection</b></summary>
+<summary><b>Preprocessing & Feature Selection</b></summary>
 <br/>
 
 - Class distribution, missing-value, and duplicate checks; encoding check of categorical and numerical indicators
@@ -115,18 +115,18 @@ flowchart LR
 </details>
 
 <details open>
-<summary><b>🤖 Models & Extensions</b></summary>
+<summary><b>Models & Extensions</b></summary>
 <br/>
 
 | Category | Models |
 |:---|:---|
-| 🥇 **Primary model** | L2-regularized Logistic Regression |
-| 🧪 **Extensions** | L1 regularization, class-weighted LR (`class_weight="balanced"`), URL × HTTPS interaction terms, probability calibration (`CalibratedClassifierCV`, Brier score, calibration curve) |
-| 📏 **Baselines** | Majority-class (`DummyClassifier`), Decision Tree, Random Forest, RBF Support Vector Machine |
+| **Primary model** | L2-regularized Logistic Regression |
+| **Extensions** | L1 regularization, class-weighted LR (`class_weight="balanced"`), URL × HTTPS interaction terms, probability calibration (`CalibratedClassifierCV`, Brier score, calibration curve) |
+| **Baselines** | Majority-class (`DummyClassifier`), Decision Tree, Random Forest, RBF Support Vector Machine |
 </details>
 
 <details open>
-<summary><b>📐 Evaluation</b></summary>
+<summary><b>Evaluation</b></summary>
 <br/>
 
 - Stratified `80:20` train-test split and `5-fold` stratified cross-validation
@@ -137,9 +137,9 @@ flowchart LR
 
 ---
 
-## 📊 Results
+## Results
 
-### 🧪 Held-out Test Set (stratified 80:20, n = 1,170)
+### Held-out Test Set (stratified 80:20, n = 1,170)
 | Model | Accuracy | Precision | Recall | F1 | ROC-AUC | FPR | FNR |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | Majority-class | 0.5162 | 0.5162 | 1.0000 | 0.6809 | 0.5000 | 1.0000 | 0.0000 |
@@ -148,10 +148,10 @@ flowchart LR
 | Logistic Regression (balanced) | 0.9197 | 0.9279 | 0.9156 | 0.9217 | 0.9774 | 0.0760 | 0.0844 |
 | Logistic Regression (L2 + interactions) | 0.9205 | 0.9309 | 0.9139 | 0.9223 | 0.9781 | 0.0724 | 0.0861 |
 | Decision Tree | 0.9111 | 0.9325 | 0.8924 | 0.9120 | 0.9176 | 0.0689 | 0.1076 |
-| SVM (RBF) 🥈 | 0.9342 | 0.9474 | 0.9238 | 0.9355 | 0.9841 | 0.0548 | 0.0762 |
-| Random Forest 🥇 | 0.9402 | 0.9588 | 0.9238 | 0.9410 | 0.9855 | 0.0424 | 0.0762 |
+| SVM (RBF)  | 0.9342 | 0.9474 | 0.9238 | 0.9355 | 0.9841 | 0.0548 | 0.0762 |
+| Random Forest  | 0.9402 | 0.9588 | 0.9238 | 0.9410 | 0.9855 | 0.0424 | 0.0762 |
 
-### 🔁 5-Fold Cross-Validation (mean ± std, training set)
+### 5-Fold Cross-Validation (mean ± std, training set)
 | Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
 |:---|:---:|:---:|:---:|:---:|:---:|
 | Majority-class | 0.5161 ± 0.0002 | 0.5161 ± 0.0002 | 1.0000 ± 0.0000 | 0.6809 ± 0.0002 | 0.5000 ± 0.0000 |
@@ -163,25 +163,25 @@ flowchart LR
 | SVM (RBF) | 0.9387 ± 0.0054 | 0.9535 ± 0.0136 | 0.9267 ± 0.0112 | 0.9398 ± 0.0050 | 0.9824 ± 0.0028 |
 | **Random Forest** | **0.9468 ± 0.0046** | **0.9533 ± 0.0090** | **0.9433 ± 0.0099** | **0.9482 ± 0.0045** | **0.9884 ± 0.0029** |
 
-### 🔑 Key Takeaways
+### Key Takeaways
 <table>
   <tr>
-    <td width="25%" valign="top"><b>⚖️ Model trade-off</b><br/><sub>Logistic Regression reaches about <b>92%</b> test accuracy with clear interpretability; Random Forest (<b>94.0%</b>) and RBF SVM (<b>93.4%</b>) are more accurate but less interpretable.</sub></td>
-    <td width="25%" valign="top"><b>🧮 Statistical test</b><br/><sub>McNemar's test (LR vs. Decision Tree) shows no significant difference at <code>0.05</code> (<code>p ≈ 0.41</code>).</sub></td>
-    <td width="25%" valign="top"><b>🚨 Error analysis</b><br/><sub>LogReg (L2): FPR <b>7.77%</b>, FNR <b>8.28%</b>. The FNR (phishing sites missed) is the riskier error in practice.</sub></td>
-    <td width="25%" valign="top"><b>🚩 Top indicators</b><br/><sub><code>Prefix_Suffix</code> (OR 0.132), <code>URL_of_Anchor</code> (OR 0.138), and <code>SSLfinal_State</code> (OR 0.238) are the strongest legitimacy signals.</sub></td>
+    <td width="25%" valign="top"><b>Model trade-off</b><br/><sub>Logistic Regression reaches about <b>92%</b> test accuracy with clear interpretability; Random Forest (<b>94.0%</b>) and RBF SVM (<b>93.4%</b>) are more accurate but less interpretable.</sub></td>
+    <td width="25%" valign="top"><b>Statistical test</b><br/><sub>McNemar's test (LR vs. Decision Tree) shows no significant difference at <code>0.05</code> (<code>p ≈ 0.41</code>).</sub></td>
+    <td width="25%" valign="top"><b>Error analysis</b><br/><sub>LogReg (L2): FPR <b>7.77%</b>, FNR <b>8.28%</b>. The FNR (phishing sites missed) is the riskier error in practice.</sub></td>
+    <td width="25%" valign="top"><b>Top indicators</b><br/><sub><code>Prefix_Suffix</code> (OR 0.132), <code>URL_of_Anchor</code> (OR 0.138), and <code>SSLfinal_State</code> (OR 0.238) are the strongest legitimacy signals.</sub></td>
   </tr>
   <tr>
-    <td valign="top"><b>🎚 Calibration</b><br/><sub>Brier score nearly unchanged: <code>0.0590</code> vs. <code>0.0589</code>.</sub></td>
-    <td valign="top"><b>🧪 Extensions</b><br/><sub>L1, class weighting, and URL × HTTPS interactions changed accuracy by less than 0.1 percentage points.</sub></td>
-    <td valign="top"><b>🔗 Redundancy</b><br/><sub>3 features dropped by correlation: <code>double_slash_redirecting</code>, <code>port</code>, <code>popUpWidnow</code>.</sub></td>
-    <td valign="top"><b>📐 Odds ratio</b><br/><sub>OR &lt; 1 means a higher feature value lowers the odds of phishing (value <code>-1</code> = phishing, <code>1</code> = legitimate).</sub></td>
+    <td valign="top"><b>Calibration</b><br/><sub>Brier score nearly unchanged: <code>0.0590</code> vs. <code>0.0589</code>.</sub></td>
+    <td valign="top"><b>Extensions</b><br/><sub>L1, class weighting, and URL × HTTPS interactions changed accuracy by less than 0.1 percentage points.</sub></td>
+    <td valign="top"><b>Redundancy</b><br/><sub>3 features dropped by correlation: <code>double_slash_redirecting</code>, <code>port</code>, <code>popUpWidnow</code>.</sub></td>
+    <td valign="top"><b>Odds ratio</b><br/><sub>OR &lt; 1 means a higher feature value lowers the odds of phishing (value <code>-1</code> = phishing, <code>1</code> = legitimate).</sub></td>
   </tr>
 </table>
 
 ---
 
-## 🖼 Visual Gallery
+## Visual Gallery
 <table>
   <tr>
     <td width="50%" valign="top" align="center"><b>Class Distribution</b><br/><br/><img src="Phishing_Project/results/class_distribution.png" alt="Class Distribution" /><br/><sub>Raw dataset: 6,157 legitimate vs. 4,898 phishing records (before duplicate removal).</sub></td>
@@ -203,18 +203,18 @@ flowchart LR
 
 ---
 
-## ⚠️ Limitations & Ethics
+## Limitations & Ethics
 > [!WARNING]
 > **Limitations:** Phishing techniques evolve, so a model trained on historical website patterns may not recognize newly developed attacks.
 
 > [!TIP]
 > **Ethics & Privacy:** The project uses an existing academic dataset and does not require interacting with actual phishing websites. It is focused on **defensive cybersecurity research**.
 
-**🔁 Reproducibility:** The original UCI dataset is cited, and the Python code, feature-selection results, preprocessing steps, and evaluation metrics are shared in this repository.
+** Reproducibility:** The original UCI dataset is cited, and the Python code, feature-selection results, preprocessing steps, and evaluation metrics are shared in this repository.
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 ```text
 .
 ├── Phishing_Project/
@@ -238,7 +238,7 @@ flowchart LR
 
 ---
 
-## 🚀 How to Run
+## How to Run
 ```bash
 pip install pandas numpy scikit-learn statsmodels seaborn matplotlib scipy ucimlrepo
 python Phishing_Project/phishing_detection.py
@@ -247,41 +247,33 @@ Place the dataset file (`Training Dataset.arff` or `phishing.csv`) next to the s
 
 ---
 
-## 📝 Paper Outline
-`Abstract` ➜ `Introduction` ➜ `Related Work` ➜ `Dataset Description` ➜ `Preprocessing & Feature Engineering` ➜ `Logistic Regression Methodology` ➜ `Experimental Evaluation` ➜ `Results & Baseline Comparisons` ➜ `Discussion` ➜ `Conclusion` ➜ `References`
+## Paper Outline
+`Abstract` → `Introduction` → `Related Work` → `Dataset Description` → `Preprocessing & Feature Engineering` → `Logistic Regression Methodology` → `Experimental Evaluation` → `Results & Baseline Comparisons` → `Discussion` → `Conclusion` → `References`
 
 | | |
 |:---|:---|
-| 🎤 **Target venues** | IEEE International Conference on Cyber Security and Resilience · IEEE International Conference on Cyber Security and Cloud Computing |
-| 🏷 **Keywords** | `Phishing detection` · `Cybersecurity` · `Logistic regression` · `Website classification` |
+| **Target venues** | IEEE International Conference on Cyber Security and Resilience · IEEE International Conference on Cyber Security and Cloud Computing |
+| **Keywords** | `Phishing detection` · `Cybersecurity` · `Logistic regression` · `Website classification` |
 
 ---
 
-## 👥 Project Contributors
+## Project Contributors
 
 <table align="center">
   <tr>
-    <td align="center" width="250">
-      <h1>🎓</h1>
-      <b>Md. Abdullah Al Emon</b><br/>
+    <td align="center" width="250"><b>Md. Abdullah Al Emon</b><br/>
       <img src="https://img.shields.io/badge/ID-2024--3--60--324-FF1E27?style=flat-square" alt="ID" /><br/>
       <sub>Team Member</sub>
     </td>
-    <td align="center" width="250">
-      <h1>🎓</h1>
-      <b>Md. Shakib Hossan</b><br/>
+    <td align="center" width="250"><b>Md. Shakib Hossan</b><br/>
       <img src="https://img.shields.io/badge/ID-2024--3--60--676-FF1E27?style=flat-square" alt="ID" /><br/>
       <sub>Team Member</sub>
     </td>
-    <td align="center" width="250">
-      <h1>🎓</h1>
-      <b>Meheno Hossain Adif</b><br/>
+    <td align="center" width="250"><b>Meheno Hossain Adif</b><br/>
       <img src="https://img.shields.io/badge/ID-2024--3--60--731-FF1E27?style=flat-square" alt="ID" /><br/>
       <sub>Team Member</sub>
     </td>
-    <td align="center" width="250">
-      <h1>🎓</h1>
-      <b>Subaita Reza</b><br/>
+    <td align="center" width="250"><b>Subaita Reza</b><br/>
       <img src="https://img.shields.io/badge/ID-2024--1--60--142-FF1E27?style=flat-square" alt="ID" /><br/>
       <sub>Team Member</sub>
     </td>
@@ -291,7 +283,7 @@ Place the dataset file (`Training Dataset.arff` or `phishing.csv`) next to the s
 <br/>
 
 <p align="center">
-  <i>If you find this project useful, consider giving it a ⭐</i>
+  <i>If you find this project useful, consider giving it a </i>
 </p>
 
 <p align="center">
