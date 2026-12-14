@@ -68,10 +68,6 @@ Displays the most influential positive and negative coefficients from the L2-reg
 └── README.md
 ---
 
----
-
----
-
 ## Project Contributors
 
 | Contributor | Student ID | Role |
