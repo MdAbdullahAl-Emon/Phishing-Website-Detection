@@ -29,6 +29,14 @@ Phishing attacks rely on deceptive URL patterns, domain attributes, SSL/TLS cert
 - **Probability Calibration:** Brier scores remain nearly unchanged between uncalibrated and calibrated predictions (around `0.0590` vs. `0.0589`).
 - **Prominent Indicators:** Features such as `Prefix_Suffix`, `URL_of_Anchor`, and `SSLfinal_State` stand out among the key indicators separating phishing and legitimate sites.
 
+
+## Key Visuals
+
+<img width="960" height="720" alt="roc_curves" src="https://github.com/user-attachments/assets/26dea033-8622-41a9-a71d-23db40e64b9f" />
+
+
+
+
 ## Repository Structure
 ```text
 .
