@@ -35,6 +35,9 @@ Phishing attacks rely on deceptive URL patterns, domain attributes, SSL/TLS cert
 <img width="960" height="720" alt="roc_curves" src="https://github.com/user-attachments/assets/26dea033-8622-41a9-a71d-23db40e64b9f" />
 
 
+<img width="1200" height="900" alt="top_coefficients" src="https://github.com/user-attachments/assets/e0dec23d-627d-4716-9b80-8a3d299317a4" />
+
+
 
 
 ## Repository Structure
