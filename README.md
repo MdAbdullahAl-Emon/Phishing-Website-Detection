@@ -72,9 +72,13 @@ Displays the most influential positive and negative coefficients from the L2-reg
 
 ## Project Contributors
 
+---
+
+## Project Contributors
+
 | Contributor | Student ID | Role |
 | :--- | :--- | :--- |
 | **Md. Abdullah Al Emon** | `2024-3-60-324` | Team Member |
-| **Md. Shakib Hossan** | `2024-3-60-676` | Team Member |
+| **Md. Shakib Hossan** | `2024-3-60-676` | Team member |
 | **Meheno Hossain Adif** | `2024-3-60-731` | Team Member |
 | **Subaita Reza** | `2024-1-60-142` | Team Member |
