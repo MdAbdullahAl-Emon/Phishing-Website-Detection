@@ -35,6 +35,8 @@ Phishing attacks rely on deceptive URL patterns, domain attributes, SSL/TLS cert
 
 <img width="960" height="720" alt="roc_curves" src="https://github.com/user-attachments/assets/26dea033-8622-41a9-a71d-23db40e64b9f" />
 
+Shows ROC curves and AUC scores across evaluated classifiers (`Random Forest` ~ `0.99`, `LogReg L2` ~ `0.98`, `SVM RBF` ~ `0.98`, and `Decision Tree` ~ `0.92`). It illustrates how **Logistic Regression (L2)** maintains strong discrimination while remaining transparent and interpretable compared to ensemble and kernel models.
+
 
 <img width="1200" height="900" alt="top_coefficients" src="https://github.com/user-attachments/assets/e0dec23d-627d-4716-9b80-8a3d299317a4" />
 
